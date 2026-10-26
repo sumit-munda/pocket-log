@@ -32,18 +32,22 @@ export async function getJournalEntryById(
 export async function updateJournalEntry(
   id: string,
   changes: Pick<JournalEntry, "title" | "content">,
-): Promise<void> {
+): Promise<JournalEntry> {
   const existingEntry = await db.journalEntries.get(id);
 
   if (!existingEntry) {
     throw new Error(`Journal entry not found: ${id}`);
   }
 
-  await db.journalEntries.update(id, {
+  const updatedEntry: JournalEntry = {...existingEntry,
     title: changes.title,
     content: changes.content,
     updatedAt: new Date().toISOString(),
-  });
+  };
+
+  await db.journalEntries.update(id, updatedEntry);
+
+  return updatedEntry;
 }
 
 export async function deleteJournalEntry(id: string): Promise<void> {

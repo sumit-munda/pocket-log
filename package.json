@@ -3,13 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "description": "An offline-first personal journaling and activit-tracking application.",
-  "main": "index.js",
   "scripts": {
     "dev:web": "npm run dev --workspace=@pocket-log/web",
     "dev:api": "npm run dev --workspace=@pocket-log/api",
-    "build": "npm run build --workspaces",
+    "build": "npm run build --workspaces --if-present",
     "build:web": "npm run build --workspace=@pocket-log/web",
-    "test": "npm run test --workspaces"
+    "build:api": "npm run build --workspace=@pocket-log/api",
+    "build:shared": "npm run build --workspace=@pocket-log/shared",
+    "build:all": "npm run build && npm run build && npm run build",
+    "lint:web": "npm run lint --workspace=@pocket-log/web",
+    "test": "npm run test --workspace=@pocket-log/web"
   },
   "workspaces": [
     "apps/*",
